@@ -1,0 +1,13 @@
+{
+  "name": "adbms-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Distributed DBMS & Explainable AI Readmission Risk Platform",
+  "scripts": {
+    "setup": "./setup.sh",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "test": "backend/.venv/bin/pytest backend/tests"
+  }
+}

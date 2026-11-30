@@ -1,0 +1,111 @@
+version: "3.9"
+
+services:
+  # ─── Site 1 ── Patient & Admission Data ───────────────────────────────────
+  site1_db:
+    image: postgres:16-alpine
+    container_name: adbms_site1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SITE1_DB_USER}
+      POSTGRES_PASSWORD: ${SITE1_DB_PASSWORD}
+      POSTGRES_DB: ${SITE1_DB_NAME}
+    ports:
+      - "${SITE1_DB_PORT}:5432"
+    volumes:
+      - site1_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SITE1_DB_USER} -d ${SITE1_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Site 2 ── Diagnosis & Medication Data ────────────────────────────────
+  site2_db:
+    image: postgres:16-alpine
+    container_name: adbms_site2
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SITE2_DB_USER}
+      POSTGRES_PASSWORD: ${SITE2_DB_PASSWORD}
+      POSTGRES_DB: ${SITE2_DB_NAME}
+    ports:
+      - "${SITE2_DB_PORT}:5432"
+    volumes:
+      - site2_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SITE2_DB_USER} -d ${SITE2_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Site 3 ── Laboratory & Clinical Data ─────────────────────────────────
+  site3_db:
+    image: postgres:16-alpine
+    container_name: adbms_site3
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SITE3_DB_USER}
+      POSTGRES_PASSWORD: ${SITE3_DB_PASSWORD}
+      POSTGRES_DB: ${SITE3_DB_NAME}
+    ports:
+      - "${SITE3_DB_PORT}:5432"
+    volumes:
+      - site3_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SITE3_DB_USER} -d ${SITE3_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── FastAPI Backend ───────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: adbms_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SITE1_DB_HOST: site1_db
+      SITE1_DB_PORT: "5432"
+      SITE2_DB_HOST: site2_db
+      SITE2_DB_PORT: "5432"
+      SITE3_DB_HOST: site3_db
+      SITE3_DB_PORT: "5432"
+      DATA_DIR: /data
+      ML_ARTIFACTS_DIR: /ml_artifacts
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      site1_db:
+        condition: service_healthy
+      site2_db:
+        condition: service_healthy
+      site3_db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./data:/data
+      - ./ml_artifacts:/ml_artifacts
+
+  # ─── React + Vite Frontend ─────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: adbms_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  site1_data:
+  site2_data:
+  site3_data:

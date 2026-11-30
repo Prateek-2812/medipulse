@@ -1,0 +1,13 @@
+{
+  "threshold_low": 0.3479,
+  "threshold_high": 0.5778,
+  "validation_optimal_f1_threshold": 0.5778,
+  "validation_optimal_f1": 0.5333,
+  "categories": {
+    "Low": "< 0.3479",
+    "Medium": "[0.3479, 0.5778)",
+    "High": ">= 0.5778"
+  },
+  "methodology": "Validation probability distribution quantiles & precision-recall F1 optimization.",
+  "disclaimer": "IMPORTANT: These risk thresholds are derived empirically from model validation distributions and statistical trade-offs. They are for operational demonstration and research purposes only, and DO NOT represent clinical guidelines or medical standards."
+}

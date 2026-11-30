@@ -1,0 +1,38 @@
+{
+  "logistic_regression": {
+    "matrix": [
+      [
+        655,
+        143
+      ],
+      [
+        28,
+        74
+      ]
+    ],
+    "tn": 655,
+    "fp": 143,
+    "fn": 28,
+    "tp": 74,
+    "specificity": 0.8208,
+    "sensitivity": 0.7255
+  },
+  "random_forest": {
+    "matrix": [
+      [
+        667,
+        131
+      ],
+      [
+        27,
+        75
+      ]
+    ],
+    "tn": 667,
+    "fp": 131,
+    "fn": 27,
+    "tp": 75,
+    "specificity": 0.8358,
+    "sensitivity": 0.7353
+  }
+}

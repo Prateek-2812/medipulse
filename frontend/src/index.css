@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-slate-900;
+  }
+}
+
+/* Custom crisp scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Clinical dashboard card accents */
+.card-clinical {
+  @apply bg-white rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow duration-200;
+}
+
+.badge-site1 {
+  @apply bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-xs font-medium inline-flex items-center gap-1;
+}
+
+.badge-site2 {
+  @apply bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded text-xs font-medium inline-flex items-center gap-1;
+}
+
+.badge-site3 {
+  @apply bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-xs font-medium inline-flex items-center gap-1;
+}
+

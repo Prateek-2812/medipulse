@@ -1,0 +1,41 @@
+# ── Python ─────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── Environment ────────────────────────────────
+.env
+!.env.example
+
+# ── ML artifacts ───────────────────────────────
+ml_artifacts/*.joblib
+ml_artifacts/*.pkl
+
+# ── Data (large files — commit schema only) ────
+data/raw/*.csv
+data/processed/*.csv
+
+# ── Node / Frontend ────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── Docker ─────────────────────────────────────
+docker-volumes/
+
+# ── IDE ────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# ── Testing ────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
